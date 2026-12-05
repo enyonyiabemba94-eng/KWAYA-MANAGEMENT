@@ -1,7 +1,8 @@
-const CACHE_NAME = 'kristu-mfalme-v1';
+const CACHE_NAME = 'kristu-mfalme-v2';
 const APP_SHELL = [
   './',
   './index.html',
+  './dashboard.html',
   './members.html',
   './member-profile.html',
   './sacraments.html',
