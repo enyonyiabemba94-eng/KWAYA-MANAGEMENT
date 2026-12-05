@@ -46,3 +46,26 @@ a{accent-color:var(--km-green)}
 @media(min-width:851px){.app-more-overlay{align-items:center}.app-more-sheet{border-radius:20px}}
 
 @media print{body{background:#fff!important;color:#111!important;padding:0!important}.app-bottom-nav,.app-more-overlay{display:none!important}.card,.panel,.box,.stat{box-shadow:none!important}}
+
+
+/* Shared finishing layer for every Kwaya page */
+:root{color-scheme:light}
+button,.btn,.button{font-family:inherit;font-weight:700;transition:transform .16s ease,box-shadow .16s ease,filter .16s ease}
+button:not(:disabled):active,.btn:not(:disabled):active{transform:translateY(1px)}
+button:disabled,.btn:disabled{opacity:.58;cursor:not-allowed}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f29a35!important;outline-offset:2px}
+.card,.panel,.content-card,.stat,.table-wrap{overflow:hidden}
+table{border-collapse:separate;border-spacing:0}
+thead th{font-weight:800;letter-spacing:.01em}
+tbody tr{transition:background .15s ease}
+tbody tr:hover{background:#f4faf6}
+input,select,textarea{font:inherit}
+img{max-width:100%}
+@media(max-width:850px){
+ body{padding-bottom:96px!important}
+ .app-bottom-nav{bottom:9px;left:9px;right:9px}
+ .app-more-sheet{padding:15px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
