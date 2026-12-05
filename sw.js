@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kristu-mfalme-v4';
+const CACHE_NAME = 'kristu-mfalme-v5';
 const APP_SHELL = [
   './',
   './index.html',
