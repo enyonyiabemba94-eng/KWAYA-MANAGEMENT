@@ -44,3 +44,5 @@ a{accent-color:var(--km-green)}
  .app-more-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(min-width:851px){.app-more-overlay{align-items:center}.app-more-sheet{border-radius:20px}}
+
+@media print{body{background:#fff!important;color:#111!important;padding:0!important}.app-bottom-nav,.app-more-overlay{display:none!important}.card,.panel,.box,.stat{box-shadow:none!important}}
