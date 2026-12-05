@@ -1,9 +1,18 @@
-const CACHE_NAME = 'kristu-mfalme-v2';
+const CACHE_NAME = 'kristu-mfalme-v3';
 const APP_SHELL = [
   './',
   './index.html',
   './dashboard.html',
+  './app-theme.css',
+  './app-shell.js',
   './members.html',
+  './attendance-history.html',
+  './contributions.html',
+  './chat.html',
+  './account-links.html',
+  './member-dashboard.html',
+  './member-attendance.html',
+  './member-profile.html',
   './member-profile.html',
   './sacraments.html',
   './attendance.html',
