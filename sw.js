@@ -2,6 +2,7 @@ const CACHE_NAME = 'kristu-mfalme-v3';
 const APP_SHELL = [
   './',
   './index.html',
+  './login.html',
   './dashboard.html',
   './app-theme.css',
   './app-shell.js',
