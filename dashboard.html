@@ -5,7 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#18122b">
 <title>Dashboard | Kwaya ya Kristu Mfalme</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+function openMoreMenu(){const el=document.getElementById('moreMenu');el.classList.add('open');el.setAttribute('aria-hidden','false')}
+function closeMoreMenu(){const el=document.getElementById('moreMenu');el.classList.remove('open');el.setAttribute('aria-hidden','true')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMoreMenu()});
+</script>
 <script src="./auth-guard.js"></script>
 <style>
 :root{--p:#6d28d9;--p2:#8b5cf6;--ink:#21152d;--muted:#756b80;--line:#ece7f3;--bg:#f7f5fb;--card:#fff}
@@ -150,6 +154,19 @@ html,body{background:#f4f7f6;color:var(--ink)}
  .mobile-nav a{min-width:49px;font-size:9px}
 }
 
+
+.more-overlay{display:none;position:fixed;inset:0;background:#10251dcc;z-index:100;align-items:flex-end;justify-content:center;padding:12px}
+.more-overlay.open{display:flex}
+.more-sheet{width:min(650px,100%);max-height:82vh;overflow:auto;background:#f8fbf9;border-radius:22px 22px 16px 16px;padding:19px;box-shadow:0 20px 60px #0005}
+.more-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.more-head b{display:block;font-size:17px;color:#174c39}
+.more-head small{display:block;font-size:11px;color:#72877d;margin-top:4px}
+.more-head button{border:0;border-radius:10px;width:37px;height:37px;background:#e8f2ec;color:#245b43;font-size:18px}
+.more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.more-grid a{min-height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-decoration:none;background:#fff;border:1px solid #e2ece6;border-radius:14px;color:#13815b;font-size:22px}
+.more-grid a span{font-size:10px;font-weight:750;color:#31483c}
+@media(max-width:390px){.more-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
 </head>
 <body>
@@ -176,7 +193,10 @@ html,body{background:#f4f7f6;color:var(--ink)}
 <section class="card link-card"><h3>🔗 Unganisha Akaunti ya Mwimbaji</h3><p style="font-size:11px;color:#777183">Chagua akaunti mpya ya mwimbaji na member anayelingana naye.</p><div class="link-row"><div><label>Akaunti</label><select id="profile"><option>Inapakia...</option></select></div><div><label>Member</label><select id="member"><option>Inapakia...</option></select></div><button class="btn primary" onclick="linkAccount()">Unganisha</button></div><div id="linkStatus" class="status">Tayari.</div></section>
 <section class="card quick-card"><h3>⚡ Ufikiaji wa Haraka</h3><div class="quick"><a href="members.html"><i>👥</i>Waimbaji</a><a href="./attendance.html?from=dashboard" onclick="window.location.assign('./attendance.html?from=dashboard');return false;"><i>📋</i>Mahudhurio</a><a href="songs.html"><i>🎵</i>Nyimbo</a><a href="song-books.html"><i>📚</i>Vitabu</a><a href="mass-programmes.html"><i>📖</i>Mpango wa Misa</a><a href="contributions.html"><i>💰</i>Michango</a><a href="reports.html"><i>📊</i>Ripoti</a><a href="events.html"><i>📅</i>Ratiba</a><a href="announcements.html"><i>📢</i>Taarifa</a><a href="documents.html"><i>📄</i>Nyaraka</a><a href="chat.html"><i>💬</i>Chat</a><a href="settings.html"><i>⚙️</i>Mipangilio</a></div></section>
 </div></main>
-<nav class="mobile-nav"><a class="active" href="dashboard.html"><i>🏠</i>Mwanzo</a><a href="members.html"><i>👥</i>Waimbaji</a><a href="songs.html"><i>🎵</i>Nyimbo</a><a href="events.html"><i>📅</i>Ratiba</a><a href="settings.html"><i>☰</i>Zaidi</a></nav>
+<nav class="mobile-nav"><a class="active" href="dashboard.html"><i>🏠</i>Mwanzo</a><a href="members.html"><i>👥</i>Waimbaji</a><a href="songs.html"><i>🎵</i>Nyimbo</a><a href="events.html"><i>📅</i>Ratiba</a><a href="#" onclick="openMoreMenu();return false;"><i>☰</i>Zaidi</a></nav>
+<div id="moreMenu" class="more-overlay" aria-hidden="true" onclick="if(event.target===this)closeMoreMenu()"><section class="more-sheet"><div class="more-head"><div><b>Huduma nyingine</b><small>Chagua sehemu unayotaka kufungua</small></div><button type="button" onclick="closeMoreMenu()" aria-label="Funga">✕</button></div><div class="more-grid">
+<a href="attendance.html">📋<span>Mahudhurio</span></a><a href="song-books.html">📚<span>Vitabu vya Nyimbo</span></a><a href="mass-programmes.html">📖<span>Mpango wa Misa</span></a><a href="contributions.html">💰<span>Michango</span></a><a href="reports.html">📊<span>Ripoti</span></a><a href="announcements.html">📢<span>Taarifa</span></a><a href="documents.html">📄<span>Nyaraka</span></a><a href="chat.html">💬<span>Chat</span></a><a href="account-links.html">🔗<span>Akaunti</span></a><a href="sacraments.html">✝️<span>Sakramenti</span></a><a href="settings.html">⚙️<span>Mipangilio</span></a>
+</div></section></div>
 <script>
 const db=supabase.createClient('https://xulnkdrgjgajmcqntwga.supabase.co','sb_publishable_J2OrXvOnQXxrf5t3XPmigg_5ULrsWO2');
 const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>\"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#039;'}[m]));
