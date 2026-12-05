@@ -59,6 +59,28 @@ body{background:radial-gradient(ellipse at 80% 0%,#f8f0df 0,transparent 34%),#f4
 a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #d5ad55;outline-offset:3px}
 @media(max-width:850px){.welcome h2{font-size:23px}.content{padding-top:14px}}
 
+
+/* Dashboard analytics: live attendance and choir voice distribution */
+.analytics-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:15px;margin-top:16px}
+.analytics-card{background:var(--card);border:1px solid #e6e9ef;border-radius:18px;padding:20px;box-shadow:0 7px 24px #17294308;min-width:0}
+.analytics-card h3{font-size:14px;margin:0 0 5px;color:#1b2b43}
+.analytics-sub{font-size:10px;color:#8992a1;margin:0 0 18px}
+.month-bars{height:150px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;border-bottom:1px solid #e9edf2;padding:0 2px 8px}
+.month-col{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px;min-width:0}
+.month-value{font-size:9px;color:#68758a;font-weight:750}
+.month-bar{width:min(28px,70%);min-height:3px;border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,#d6b15b,#9b7429);box-shadow:0 3px 8px #b58a3220}
+.month-label{font-size:9px;color:#7c8797;text-transform:capitalize}
+.voice-list{display:grid;gap:15px;margin-top:18px}
+.voice-row{display:grid;grid-template-columns:66px 1fr 27px;gap:9px;align-items:center}
+.voice-name{font-size:10px;color:#59677c;font-weight:750}
+.voice-track{height:10px;background:#f0f2f5;border-radius:99px;overflow:hidden}
+.voice-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#c49a45,#e0c47d)}
+.voice-count{font-size:10px;text-align:right;color:#263751;font-weight:800}
+.analytics-empty{font-size:11px;color:#8992a1;padding:18px 0}
+.analytics-legend{display:flex;gap:13px;flex-wrap:wrap;margin-top:13px;font-size:9px;color:#7c8797}
+.analytics-legend span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:3px;background:#c49a45;margin-right:5px}
+@media(max-width:850px){.analytics-grid{grid-template-columns:1fr;gap:11px}.analytics-card{padding:16px}.month-bars{height:135px}}
+
 </style>
 </head>
 <body>
@@ -77,6 +99,10 @@ a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #d5a
 <div class="stat"><div class="icon">📋</div><span>Vipindi vya Mahudhurio</span><b id="sessions">—</b></div>
 <div class="stat"><div class="icon">📢</div><span>Taarifa</span><b id="news">—</b></div>
 </section>
+<section class="analytics-grid">
+<div class="analytics-card"><h3>📊 Mahudhurio kwa Mwezi</h3><p class="analytics-sub">Idadi ya mahudhurio yaliyorekodiwa katika miezi sita iliyopita</p><div id="attendanceChart" class="analytics-empty">Inapakia takwimu...</div></div>
+<div class="analytics-card"><h3>🎼 Mgawanyo wa Waimbaji kwa Sauti</h3><p class="analytics-sub">Waimbaji hai kulingana na kundi lao la sauti</p><div id="voiceChart" class="analytics-empty">Inapakia takwimu...</div></div>
+</section>
 <section class="grid"><div class="card"><h3>📅 Ratiba Zinazokuja</h3><div id="events">Inapakia...</div></div><div class="card"><h3>📢 Taarifa Mpya</h3><div id="announcements">Inapakia...</div></div></section>
 <section class="card link-card"><h3>🔗 Unganisha Akaunti ya Mwimbaji</h3><p style="font-size:11px;color:#777183">Chagua akaunti mpya ya mwimbaji na member anayelingana naye.</p><div class="link-row"><div><label>Akaunti</label><select id="profile"><option>Inapakia...</option></select></div><div><label>Member</label><select id="member"><option>Inapakia...</option></select></div><button class="btn primary" onclick="linkAccount()">Unganisha</button></div><div id="linkStatus" class="status">Tayari.</div></section>
 <section class="card quick-card"><h3>⚡ Ufikiaji wa Haraka</h3><div class="quick"><a href="members.html"><i>👥</i>Waimbaji</a><a href="./attendance.html?from=dashboard" onclick="window.location.assign('./attendance.html?from=dashboard');return false;"><i>📋</i>Mahudhurio</a><a href="songs.html"><i>🎵</i>Nyimbo</a><a href="song-books.html"><i>📚</i>Vitabu</a><a href="mass-programmes.html"><i>📖</i>Mpango wa Misa</a><a href="contributions.html"><i>💰</i>Michango</a><a href="reports.html"><i>📊</i>Ripoti</a><a href="events.html"><i>📅</i>Ratiba</a><a href="announcements.html"><i>📢</i>Taarifa</a><a href="documents.html"><i>📄</i>Nyaraka</a><a href="chat.html"><i>💬</i>Chat</a><a href="settings.html"><i>⚙️</i>Mipangilio</a></div></section>
@@ -91,6 +117,37 @@ function renderLinks(ps,ms){const unlinked=ps.filter(x=>!x.member_id);$('profile
 async function linkAccount(){const pid=$('profile').value,mid=$('member').value;if(!pid||!mid){$('linkStatus').textContent='Chagua akaunti na member kwanza.';return}$('linkStatus').textContent='Inaunganisha...';const {error}=await db.rpc('admin_link_member',{profile_user_id:pid,target_member_id:mid});if(error){$('linkStatus').textContent='Imeshindikana: '+error.message;return}$('linkStatus').textContent='✅ Akaunti imeunganishwa kikamilifu.';await load()}
 async function logout(){await db.auth.signOut();location.replace('login.html')}
 load().catch(e=>{console.error(e);$('linkStatus').textContent='Hitilafu: '+e.message});
+
+async function loadAnalytics(){
+ const now=new Date();
+ const start=new Date(now.getFullYear(),now.getMonth()-5,1);
+ const startKey=start.toISOString().slice(0,10);
+ const endKey=now.toISOString().slice(0,10);
+ const [attendanceResult,voiceResult]=await Promise.all([
+  db.from('attendance_sessions').select('attendance_date,attendance_records(id)').gte('attendance_date',startKey).lte('attendance_date',endKey).order('attendance_date'),
+  db.from('members').select('voice_parts(name)').eq('status','active')
+ ]);
+ const attendanceEl=$('attendanceChart');
+ if(attendanceResult.error){attendanceEl.textContent='Takwimu za mahudhurio hazijapatikana.';console.warn(attendanceResult.error)}
+ else{
+  const months=[];
+  for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({key:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),label:new Intl.DateTimeFormat('sw-TZ',{month:'short'}).format(d),total:0,sessions:0})}
+  (attendanceResult.data||[]).forEach(session=>{const key=String(session.attendance_date||'').slice(0,7);const item=months.find(x=>x.key===key);if(item){item.sessions++;item.total+=(session.attendance_records||[]).length}});
+  const max=Math.max(1,...months.map(x=>x.total));
+  attendanceEl.innerHTML='<div class="month-bars">'+months.map(x=>'<div class="month-col" title="'+esc(x.label)+': '+x.total+' mahudhurio, '+x.sessions+' vipindi"><span class="month-value">'+x.total+'</span><div class="month-bar" style="height:'+Math.max(3,Math.round(x.total/max*100))+'%"></div><span class="month-label">'+esc(x.label)+'</span></div>').join('')+'</div><div class="analytics-legend"><span>Rekodi za mahudhurio</span><span style="color:#8992a1">Namba juu ya nguzo = jumla</span></div>';
+ }
+ const voiceEl=$('voiceChart');
+ if(voiceResult.error){voiceEl.textContent='Mgawanyo wa sauti haujapatikana.';console.warn(voiceResult.error)}
+ else{
+  const counts={};
+  (voiceResult.data||[]).forEach(row=>{const part=Array.isArray(row.voice_parts)?row.voice_parts[0]:row.voice_parts;const name=part?.name||'Haijawekwa';counts[name]=(counts[name]||0)+1});
+  const entries=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+  const max=Math.max(1,...entries.map(x=>x[1]));
+  voiceEl.innerHTML=entries.length?'<div class="voice-list">'+entries.map(([name,total])=>'<div class="voice-row"><span class="voice-name">'+esc(name)+'</span><div class="voice-track"><div class="voice-fill" style="width:'+Math.round(total/max*100)+'%"></div></div><span class="voice-count">'+total+'</span></div>').join('')+'</div>':'<div class="analytics-empty">Hakuna taarifa za makundi ya sauti kwa sasa.</div>';
+ }
+}
+loadAnalytics().catch(e=>{console.error(e);$('attendanceChart').textContent='Imeshindikana kupakia takwimu.';$('voiceChart').textContent='Imeshindikana kupakia takwimu.'});
+
 document.addEventListener('click',function(e){const a=e.target.closest('a[href*="attendance.html"]');if(a){e.preventDefault();window.location.href='./attendance.html?from=dashboard'}});
 </script>
 </body></html>
