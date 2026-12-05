@@ -81,6 +81,75 @@ a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #d5a
 .analytics-legend span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:3px;background:#c49a45;margin-right:5px}
 @media(max-width:850px){.analytics-grid{grid-template-columns:1fr;gap:11px}.analytics-card{padding:16px}.month-bars{height:135px}}
 
+
+/* Dashboard mpya: green header, service tiles and orange bottom navigation */
+:root{--green:#15966d;--green-dark:#087653;--orange:#f28b24;--ink:#203047;--muted:#718096;--line:#e8edf0;--card:#fff}
+html,body{background:#f4f7f6;color:var(--ink)}
+.side{display:none!important}
+.main{margin-left:0!important;min-height:100vh}
+.top{height:auto;min-height:82px;padding:13px clamp(14px,3vw,34px);background:linear-gradient(105deg,#07845f,#20aa7c);border:0;box-shadow:0 5px 18px #075b4124;color:#fff}
+.top-brand{display:flex;align-items:center;gap:12px;min-width:0}
+.top-brand img{width:49px;height:49px;border-radius:50%;object-fit:cover;border:2px solid #ffffffd9;box-shadow:0 3px 12px #004d3635;background:#fff}
+.top h1{font-size:clamp(14px,2vw,20px);line-height:1.25;color:#fff;letter-spacing:.01em}
+.top small{display:block;color:#d9fff0;font-size:11px;margin-top:4px}
+.logout{background:#ffffffeb;color:#087653;border:0;border-radius:10px;padding:10px 14px}
+.logout:hover{background:#e9fff5}
+.content{max-width:1180px;padding:20px clamp(12px,2.5vw,28px) 110px}
+.welcome{background:linear-gradient(115deg,#e1f6ed,#f5fff9);color:#145b43;border:1px solid #c8eadb;border-radius:17px;padding:18px 20px;margin-bottom:14px;box-shadow:none}
+.welcome:before,.welcome:after{display:none}
+.welcome h2{font-size:clamp(19px,2.5vw,25px);color:#116b4c}
+.welcome p{color:#547a6b;font-size:12px}
+.welcome .date{margin-top:10px;background:#fff;border:1px solid #cce8db;color:#267457;font-size:11px}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.stat{min-height:105px;padding:14px;border-radius:15px;box-shadow:0 3px 14px #193b2c0a}
+.stat .icon{width:38px;height:38px;border-radius:12px;background:#e9f7f0;border:0;font-size:19px}
+.stat span{font-size:10px;margin-top:8px}
+.stat b{font-size:26px;color:#14734f}
+.grid{gap:12px}
+.card,.analytics-card{border-radius:15px;box-shadow:0 3px 14px #193b2c0a;border-color:#e8efeb}
+.card h3,.analytics-card h3{font-size:14px}
+.quick-card{margin-top:13px}
+.quick{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.quick a{min-height:100px;padding:12px 7px;border:1px solid #e5eee9;border-radius:15px;background:#fff;color:#274437;box-shadow:0 2px 9px #173b2b08;font-size:11px}
+.quick a:hover{background:#effaf4;border-color:#9ed9bd;transform:translateY(-2px)}
+.quick i{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:#e7f6ed;color:#12805a;font-size:22px}
+.mobile-nav{display:flex!important;position:fixed;left:12px;right:12px;bottom:10px;height:67px;background:linear-gradient(105deg,#f28b24,#f6a33c);border:1px solid #ffc47d;border-radius:17px;z-index:50;align-items:center;justify-content:space-around;box-shadow:0 8px 26px #9a4d1638;backdrop-filter:blur(12px)}
+.mobile-nav a{color:#63360f;text-decoration:none;text-align:center;font-size:10px;font-weight:750;min-width:58px}
+.mobile-nav i{display:block;font-style:normal;font-size:20px;margin-bottom:2px}
+.mobile-nav a.active{color:#fff}
+.analytics-grid{gap:12px}
+.analytics-card{padding:17px}
+.month-bar{background:linear-gradient(180deg,#24b47e,#087653)}
+.voice-fill{background:linear-gradient(90deg,#15966d,#69c99c)}
+.link-card{margin-top:13px}
+.primary{background:linear-gradient(110deg,#15966d,#087653);color:#fff;box-shadow:0 5px 13px #08765325}
+.primary:hover{background:#087653}
+@media(max-width:850px){
+ .top{min-height:72px;padding:10px 13px}
+ .top-brand img{width:43px;height:43px}
+ .top h1{font-size:14px}
+ .content{padding:13px 11px 100px}
+ .welcome{padding:16px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .stat{min-height:98px;padding:12px}
+ .stat b{font-size:24px}
+ .quick{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .quick a{min-height:91px;flex-direction:row;justify-content:flex-start;gap:11px;padding:12px;text-align:left}
+ .quick i{flex:0 0 40px}
+ .grid{grid-template-columns:1fr}
+ .analytics-grid{grid-template-columns:1fr}
+ .link-row{grid-template-columns:1fr}
+ .link-row .btn{width:100%}
+}
+@media(max-width:390px){
+ .top-brand{gap:8px}.top-brand img{width:39px;height:39px}
+ .top h1{font-size:12px}.top small{font-size:9px}
+ .logout{padding:9px 10px;font-size:11px}
+ .content{padding-left:9px;padding-right:9px}
+ .mobile-nav{left:6px;right:6px;bottom:6px;height:61px}
+ .mobile-nav a{min-width:49px;font-size:9px}
+}
+
 </style>
 </head>
 <body>
@@ -90,7 +159,7 @@ a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #d5a
 <a class="active" href="dashboard.html">🏠 Dashboard</a><a href="members.html">👥 Waimbaji</a><a href="account-links.html">🔗 Unganisha Akaunti</a><a href="./attendance.html?from=dashboard" onclick="window.location.assign('./attendance.html?from=dashboard');return false;">📋 Mahudhurio</a><a href="songs.html">🎵 Nyimbo</a><a href="song-books.html">📚 Vitabu vya Nyimbo</a><a href="mass-programmes.html">📖 Mpango wa Misa</a><a href="contributions.html">💰 Michango</a><a href="reports.html">📊 Ripoti</a><a href="events.html">📅 Ratiba</a><a href="announcements.html">📢 Taarifa</a><a href="documents.html">📄 Nyaraka</a><a href="chat.html">💬 Chat</a><a href="settings.html">⚙️ Mipangilio</a>
 </nav></aside>
 <main class="main">
-<header class="top"><div><h1>Dashboard</h1><small>Muhtasari wa shughuli za kwaya</small></div><button class="btn logout" onclick="logout()">Toka</button></header>
+<header class="top"><div class="top-brand"><img src="https://raw.githubusercontent.com/enyonyiabemba94-eng/KWAYA-MANAGEMENT/main/KWAYA%20YA%20KRISTO%20MFALME%20NYARUGUSU%2020260902_141303.jpg" alt="Logo ya Kwaya"><div><h1>KWAYA YA KRISTU MFALME</h1><small>Dashboard • Nyarugusu</small></div></div><button class="btn logout" onclick="logout()">Toka</button></header>
 <div class="content">
 <section class="welcome"><h2 id="welcome">Karibu kwenye Dashboard</h2><p>Usimamizi wa Kwaya ya Kristu Mfalme</p><span class="date" id="today">Leo</span></section>
 <section class="stats">
