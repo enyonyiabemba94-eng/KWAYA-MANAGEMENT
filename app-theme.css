@@ -1,0 +1,46 @@
+/* KWAYA YA KRISTU MFALME — shared green & warm-orange design */
+:root{--km-green:#0b8b63;--km-green-dark:#086548;--km-orange:#f29a35;--km-ink:#203447;--km-muted:#6c7c87;--km-line:#e4ece8;--km-bg:#f3f7f5}
+html{scroll-behavior:smooth}
+body{background:var(--km-bg)!important;color:var(--km-ink)!important;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important}
+.side,.sidebar{background:linear-gradient(180deg,#0a5f48,#0d7655 58%,#084b3a)!important;box-shadow:8px 0 26px #073e2e1c!important}
+.side .brand,.sidebar .brand{border-color:#ffffff24!important}
+.side .brand b,.sidebar .brand b,.sidebar .brand h2{color:#fff!important}
+.side .brand small,.sidebar .brand small,.sidebar .brand p{color:#c7f0df!important}
+.nav a{border-radius:11px!important;transition:background .18s ease,transform .18s ease!important}
+.nav a:hover,.nav a.active{background:#ffffff20!important;color:#fff!important}
+header.top,.topbar{background:linear-gradient(105deg,#087653,#15966d)!important;color:#fff!important;border:0!important;box-shadow:0 5px 18px #075b4124!important}
+header.top h1,header.top b,header.top strong,header.top .brand b{color:#fff!important}
+header.top small,header.top .brand small{color:#ddfff0!important}
+.brand-header{background:linear-gradient(105deg,#087653,#15966d)!important;color:#fff!important;border-color:#087653!important}
+.brand-header *{color:inherit}
+.card,.panel,.box,.stat,.table-wrap,.content-card{border-radius:15px!important;border-color:var(--km-line)!important;box-shadow:0 4px 16px #173b2b0b!important}
+button,.btn,.button{border-radius:11px}
+button.primary,.btn.primary,.btn-primary,.save,.submit{background:linear-gradient(110deg,#15966d,#087653)!important;color:#fff!important;border-color:transparent!important}
+input,select,textarea{border-color:#dce7e1!important;border-radius:10px!important}
+input:focus,select:focus,textarea:focus{outline:0!important;border-color:#15966d!important;box-shadow:0 0 0 3px #15966d20!important}
+a{accent-color:var(--km-green)}
+.app-bottom-nav{display:none}
+.app-more-overlay{display:none;position:fixed;inset:0;z-index:9999;background:#10251dcc;align-items:flex-end;justify-content:center;padding:12px}
+.app-more-overlay.open{display:flex}
+.app-more-sheet{width:min(680px,100%);max-height:82vh;overflow:auto;background:#f8fbf9;border-radius:22px;padding:18px;box-shadow:0 20px 60px #0005}
+.app-more-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.app-more-head b{display:block;font-size:17px;color:#174c39}
+.app-more-head small{display:block;font-size:11px;color:#72877d;margin-top:4px}
+.app-more-head button{width:38px;height:38px;border:0;border-radius:11px;background:#e8f2ec;color:#245b43;font-size:18px}
+.app-more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.app-more-grid a{min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-decoration:none;background:#fff;border:1px solid #e2ece6;border-radius:14px;color:#13815b;font-size:22px}
+.app-more-grid a span{font-size:10px;font-weight:750;color:#31483c}
+.app-bottom-nav{position:fixed;left:12px;right:12px;bottom:10px;height:66px;z-index:500;background:linear-gradient(105deg,#f28b24,#f6a33c);border:1px solid #ffc47d;border-radius:17px;box-shadow:0 8px 26px #9a4d1638;align-items:center;justify-content:space-around;padding-bottom:env(safe-area-inset-bottom)}
+.app-bottom-nav a,.app-bottom-nav button{min-width:55px;text-align:center;text-decoration:none;color:#63360f;font-size:9px;font-weight:800;background:none;border:0;padding:5px 3px}
+.app-bottom-nav i{display:block;font-style:normal;font-size:19px;margin-bottom:2px}
+.app-bottom-nav .active{color:#fff}
+@media(max-width:850px){
+ body{padding-bottom:88px!important}
+ .side,.sidebar{display:none!important}
+ .main{margin-left:0!important}
+ .content,.wrap{max-width:100%;padding-left:12px!important;padding-right:12px!important}
+ .app-bottom-nav{display:flex}
+ header.top{min-height:62px;padding:10px 13px!important}
+ .app-more-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:851px){.app-more-overlay{align-items:center}.app-more-sheet{border-radius:20px}}
