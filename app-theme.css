@@ -69,3 +69,34 @@ img{max-width:100%}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+
+/* Page-level visual consistency: attendance, music, programmes, finance, reports and notices */
+:root{--km-green:#0b8b63;--km-green-dark:#086548;--km-orange:#f29a35}
+.brand-header,.brandbar,.choir-brand-header,.choir-brand-header,.choir-brand-header{border-color:#0b8b63!important}
+.brand-title,.choir-brand-title,.brandbar b{color:#086548!important}
+.stat b,.stat h3,.doc-stat b{color:#0b8b63!important}
+.hero,.summary,.summary-card,.panel,.section-card{border:1px solid #e2ece6!important;border-radius:16px!important;box-shadow:0 5px 18px #17442e0c!important}
+.card-header,.head,.section-title{color:#174c39}
+.card-header h2,.head h2,.section-title{font-weight:800}
+.tabs,.tab-list{scrollbar-width:thin}
+.tab.active,.tabs .active{background:#0b8b63!important;color:#fff!important;border-color:#0b8b63!important}
+.badge,.pill{font-weight:750}
+.table-wrap,.table{scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+table thead th{background:#eff7f2!important;color:#315b48!important}
+table tbody tr:nth-child(even){background:#fbfdfb}
+.toolbar,.tools,.filters{gap:10px}
+.status.ok{color:#087653}
+.status.error{color:#b42318}
+.btn.success,.success{background:#e5f4ec;color:#087653;border:1px solid #bfe2ce}
+.btn.info,.info{background:#eaf3fb;color:#245b88;border:1px solid #cfe1f2}
+.btn.danger,.danger{background:#fff0ef;color:#a8322a;border:1px solid #f4d0cc}
+.btn.primary,.primary,.btn-primary{background:linear-gradient(110deg,#15966d,#087653)!important;color:#fff!important;border-color:transparent!important}
+.btn.muted,.muted{background:#eef4f0;color:#315b48;border:1px solid #dce9e1}
+input[type=month],input[type=date],input[type=file]{accent-color:#0b8b63}
+@media(max-width:850px){
+ .brand-header,.brandbar,.choir-brand-header{position:relative}
+ .hero,.summary,.summary-card,.panel{border-radius:14px!important}
+ .table-wrap,.table{max-width:100%;overflow-x:auto}
+ .toolbar,.tools,.filters{row-gap:9px}
+}
