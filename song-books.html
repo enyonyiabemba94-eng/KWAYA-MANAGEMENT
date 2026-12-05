@@ -25,6 +25,7 @@ html{scroll-behavior:smooth}body{font-family:Inter,system-ui,-apple-system,Blink
 @media(max-width:700px){.side{width:280px}.main{margin-left:0}.top{height:66px;padding:0 12px}.top h1{font-size:17px}.top small{display:block;max-width:210px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.top .btn{min-height:38px;padding:8px 11px}.brand-header{grid-template-columns:36px minmax(0,1fr) 36px;padding:8px 10px}.brand-header img{width:31px;height:31px}.brand-title{font-size:12px}.brand-sub{font-size:7px}.content{padding:12px}.layout{gap:12px}.card{padding:14px;border-radius:15px}.card h2{margin-bottom:13px}.actions .btn{flex:1 1 135px}.book{padding:12px}.song{padding:12px 6px}.selected-row{grid-template-columns:minmax(0,1fr) auto}.preview{max-height:60vh;padding:13px}.toast{right:10px;bottom:10px}}
 @media(max-width:390px){.top h1{font-size:15px}.top small{font-size:9px}.content{padding:9px}.card{padding:12px}.actions .btn{flex-basis:100%;width:100%}.brand-header{grid-template-columns:30px minmax(0,1fr) 30px}.brand-header img{width:27px;height:27px}.brand-title{font-size:11px}}
 </style>
+<link rel="stylesheet" href="./app-theme.css?v=1">
 </head>
 <body>
 <aside class="side" id="side">
@@ -143,5 +144,6 @@ function newBookSilent(){if(selectedBook)return;$('title').value='';$('sub').val
 window.addEventListener('click',e=>{if(e.target.closest('.nav a')&&window.innerWidth<=700)$('side').classList.remove('open')});
 init();
 </script>
+<script src="./app-shell.js?v=1" defer></script>
 </body>
 </html>
