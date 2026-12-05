@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#18122b">
 <title>Dashboard | Kwaya ya Kristu Mfalme</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
-function openMoreMenu(){const el=document.getElementById('moreMenu');el.classList.add('open');el.setAttribute('aria-hidden','false')}
-function closeMoreMenu(){const el=document.getElementById('moreMenu');el.classList.remove('open');el.setAttribute('aria-hidden','true')}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMoreMenu()});
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+function openMoreMenu(){const el=document.getElementById("moreMenu");if(!el)return;el.classList.add("open");el.setAttribute("aria-hidden","false")}
+function closeMoreMenu(){const el=document.getElementById("moreMenu");if(!el)return;el.classList.remove("open");el.setAttribute("aria-hidden","true")}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMoreMenu()});
 </script>
 <script src="./auth-guard.js"></script>
 <style>
@@ -168,6 +169,7 @@ html,body{background:#f4f7f6;color:var(--ink)}
 @media(max-width:390px){.more-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 </style>
+<link rel="stylesheet" href="./app-theme.css?v=1">
 </head>
 <body>
 <aside class="side">
